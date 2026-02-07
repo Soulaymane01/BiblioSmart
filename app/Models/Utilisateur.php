@@ -54,4 +54,26 @@ class Utilisateur extends Authenticatable
         'date_creation' => 'datetime',
         'date_modification' => 'datetime',
     ];
+    // Accessor for generic "name" usage in default layouts
+    public function getNameAttribute()
+    {
+        return $this->prenom . ' ' . $this->nom;
+    }
+
+    // Relations
+    public function type()
+    {
+        return $this->belongsTo(TypeUtilisateur::class, 'id_type', 'id_type');
+    }
+
+    // Helper to check if user is admin
+    public function isAdmin()
+    {
+        return $this->type && in_array(strtolower($this->type->nom_type), ['admin', 'administrateur']);
+    }
+
+    public function isResponsable()
+    {
+         return $this->type && in_array(strtolower($this->type->nom_type), ['responsable', 'admin', 'administrateur']);
+    }
 }
