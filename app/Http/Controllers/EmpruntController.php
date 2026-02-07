@@ -19,7 +19,7 @@ class EmpruntController extends Controller
                            ->orderByDesc('date_emprunt')
                            ->paginate(10);
 
-        return view('emprunts.index', compact('emprunts'));
+        return view('member.emprunts.index', compact('emprunts'));
     }
 
     // Add other methods like store/update later as needed for admin or checkout process

@@ -12,9 +12,12 @@ Route::get('/', function () {
 });
 
 // Dashboard
-Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+Route::get('/dashboard', function () {
+    if (auth()->user()->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('member.dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
 // Routes protégées par authentification
 Route::middleware('auth')->group(function () {
@@ -31,23 +34,40 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // dashboard
+    Route::get('/member/dashboard', [DashboardController::class, 'index'])->name('member.dashboard');
+
     // Emprunts
-    Route::get('/emprunts', [EmpruntController::class, 'index'])->name('emprunts.index');
+    Route::get('/member/emprunts', [EmpruntController::class, 'index'])->name('member.emprunts.index');
 
     // Réservations
-    Route::get('/reservations', [ReservationController::class, 'index'])->name('reservations.index');
-    Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
-    Route::delete('/reservations/{id}', [ReservationController::class, 'destroy'])->name('reservations.destroy');
+    Route::get('/member/reservations', [ReservationController::class, 'index'])->name('member.reservations.index');
+    Route::post('/member/reservations', [ReservationController::class, 'store'])->name('member.reservations.store');
+    Route::delete('/member/reservations/{id}', [ReservationController::class, 'destroy'])->name('member.reservations.destroy');
 
     // Admin Routes
     Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
         
-        // Example resource routes (to be implemented fully later)
-        // Route::resource('ouvrages', OuvrageController::class)->except(['index', 'show']);
-        // Route::resource('users', UserController::class);
+        // Ouvrages (Books)
+        Route::resource('ouvrages', \App\Http\Controllers\Admin\OuvrageController::class);
+        
+        // Reservations
+        Route::resource('reservations', \App\Http\Controllers\Admin\ReservationController::class)->except(['create', 'store']);
+        
+        // Emprunts (Loans)
+        Route::resource('emprunts', \App\Http\Controllers\Admin\EmpruntController::class);
+        Route::post('emprunts/{id}/return', [\App\Http\Controllers\Admin\EmpruntController::class, 'returnBook'])->name('emprunts.return');
+        
+        // Utilisateurs (Users)
+        Route::resource('utilisateurs', \App\Http\Controllers\Admin\UtilisateurController::class);
+        
+        // Succursales (Branches)
+        Route::resource('succursales', \App\Http\Controllers\Admin\SuccursaleController::class);
+        
+        // Penalites (Penalties)
+        Route::resource('penalites', \App\Http\Controllers\Admin\PenaliteController::class)->except(['edit', 'update']);
+        Route::post('penalites/{id}/pay', [\App\Http\Controllers\Admin\PenaliteController::class, 'markAsPaid'])->name('penalites.pay');
     });
 });
 

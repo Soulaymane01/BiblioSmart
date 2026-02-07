@@ -76,4 +76,14 @@ class Utilisateur extends Authenticatable
     {
          return $this->type && in_array(strtolower($this->type->nom_type), ['responsable', 'admin', 'administrateur']);
     }
+
+    public function emprunts()
+    {
+        return $this->hasMany(Emprunt::class, 'id_utilisateur', 'id_utilisateur');
+    }
+
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class, 'id_utilisateur', 'id_utilisateur');
+    }
 }

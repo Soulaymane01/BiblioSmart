@@ -19,7 +19,7 @@ class ReservationController extends Controller
                                    ->orderByDesc('date_reservation')
                                    ->get();
 
-        return view('reservations.index', compact('reservations'));
+        return view('member.reservations.index', compact('reservations'));
     }
 
     /**

@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\Emprunt;
+use App\Models\Reservation;
+use App\Models\Ouvrage;
 
 class DashboardController extends Controller
 {
@@ -31,13 +34,27 @@ class DashboardController extends Controller
             ];
         }
 
-        // Recent activity
-        $recentEmprunts = \App\Models\Emprunt::with('exemplaire.ouvrage')
+        // Recent emprunts
+        $recentEmprunts = Emprunt::with(['exemplaire.ouvrage.auteurs'])
                             ->where('id_utilisateur', $user->id_utilisateur)
                             ->orderByDesc('date_emprunt')
                             ->take(5)
                             ->get();
 
-        return view('dashboard', compact('stats', 'recentEmprunts'));
+        // Active reservations
+        $activeReservations = Reservation::with(['ouvrage.auteurs'])
+                                ->where('id_utilisateur', $user->id_utilisateur)
+                                ->where('statut', 'en_attente')
+                                ->orderByDesc('date_reservation')
+                                ->take(3)
+                                ->get();
+
+        // Get some recommended books (latest additions)
+        $recommendedBooks = Ouvrage::with(['auteurs', 'categories'])
+                            ->orderByDesc('date_creation')
+                            ->take(4)
+                            ->get();
+
+        return view('member.dashboard', compact('stats', 'recentEmprunts', 'activeReservations', 'recommendedBooks'));
     }
 }

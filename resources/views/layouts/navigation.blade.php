@@ -5,29 +5,50 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
+                    <a href="{{ route('member.dashboard') }}">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('ouvrages.index')" :active="request()->routeIs('ouvrages.index')">
-                        {{ __('Ouvrages') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('emprunts.index')" :active="request()->routeIs('emprunts.index')">
-                        {{ __('Emprunts') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('reservations.index')" :active="request()->routeIs('reservations.index')">
-                        {{ __('Reservation') }}
-                    </x-nav-link>
+                    @if(!Auth::user()->isAdmin())
+                        <x-nav-link :href="route('member.dashboard')" :active="request()->routeIs('member.dashboard')">
+                            {{ __('Dashboard') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('ouvrages.index')" :active="request()->routeIs('ouvrages.index')">
+                            {{ __('Ouvrages') }}
+                        </x-nav-link>
+                        
+                        <x-nav-link :href="route('member.reservations.index')" :active="request()->routeIs('member.reservations.index')">
+                            {{ __('Reservation') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('member.emprunts.index')" :active="request()->routeIs('member.emprunts.index')">
+                            {{ __('Emprunts') }}
+                        </x-nav-link>
+                    @endif
                     
                     @if(Auth::user()->isAdmin())
                         <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
-                            {{ __('Admin') }}
+                            {{ __('Dashboard') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.utilisateurs.index')">
+                            {{ __('utilisateur') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.ouvrages.index')" :active="request()->routeIs('admin.ouvrages.index')">
+                            {{ __('Ouvrages') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.reservations.index')" :active="request()->routeIs('admin.reservations.index')">
+                            {{ __('Reservation') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.emprunts.index')" :active="request()->routeIs('admin.emprunts.index')">
+                            {{ __('Emprunts') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.succursales.index')" :active="request()->routeIs('admin.succursales.index')">
+                            {{ __('Succursales') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.penalites.index')" :active="request()->routeIs('admin.penalites.index')">
+                            {{ __('Penalite') }}
                         </x-nav-link>
                     @endif
                 </div>
@@ -82,7 +103,7 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-responsive-nav-link :href="route('member.dashboard')" :active="request()->routeIs('member.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
         </div>

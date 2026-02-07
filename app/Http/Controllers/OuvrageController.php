@@ -26,7 +26,7 @@ class OuvrageController extends Controller
 
         if ($request->has('categorie')) {
             $query->whereHas('categories', function($q) use ($request) {
-                $q->where('id_categorie', $request->input('categorie'));
+                $q->where('categorie.id_categorie', $request->input('categorie'));
             });
         }
 
@@ -45,7 +45,20 @@ class OuvrageController extends Controller
     {
         $ouvrage = Ouvrage::with(['auteurs', 'editeur', 'categories', 'exemplaires.succursale', 'exemplaires.emprunts', 'avis.utilisateur'])
                           ->findOrFail($isbn);
-                          
-        return view('ouvrages.show', compact('ouvrage'));
+        
+        // Group availability by branch
+        $disponibiliteParSuccursale = $ouvrage->exemplaires->groupBy('id_succursale')->map(function ($exemplaires) {
+            $succursale = $exemplaires->first()->succursale;
+            $total = $exemplaires->count();
+            $disponible = $exemplaires->where('disponible', true)->count();
+            
+            return [
+                'succursale' => $succursale,
+                'total' => $total,
+                'disponible' => $disponible,
+            ];
+        });
+
+        return view('ouvrages.show', compact('ouvrage', 'disponibiliteParSuccursale'));
     }
 }
