@@ -1,95 +1,82 @@
 <div align="center">
 
-# BiblioSmart  
-### Smart Library Management System
+# 📚 BiblioSmart
+### *Professional Library Management System*
 
-*A complete web application for managing libraries efficiently and intelligently.*
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-red?style=for-the-badge&logo=laravel)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php)](https://php.net)
+[![Tailwind](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-![Laravel](https://img.shields.io/badge/Laravel-Framework-red)
-![PHP](https://img.shields.io/badge/PHP-8.1+-blue)
-![Database](https://img.shields.io/badge/Database-PostgreSQL-orange)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+**BiblioSmart** is an advanced, full-stack library management solution built with modern technologies to streamline library operations, enhance user experience, and ensure robust data management.
+
+[Explore Documentation](docs/getting-started.md) · [Report Bug](https://github.com/Soulaymane01/BiblioSmart/issues) · [Request Feature](https://github.com/Soulaymane01/BiblioSmart/issues)
 
 </div>
 
 ---
 
-## Overview
-**BiblioSmart** is a full-stack **Library Management System** designed to handle the essential operations of a modern library in a structured and scalable way.
+## 🚀 Quick Start
 
-Initially developed as an **academic assignment**, this project is being extended as a **portfolio project** to showcase backend development skills, database design, and real-world application architecture using **Laravel**.
+Get BiblioSmart up and running in minutes:
 
----
+```bash
+# Clone the project
+git clone https://github.com/Soulaymane01/BiblioSmart.git
 
-## Project Vision
-The goal of BiblioSmart is to **digitize and centralize** library operations while keeping the system:
-- Easy to use
-- Reliable
-- Maintainable
-- Ready for future expansion
+# Install dependencies
+composer install && npm install
 
-It targets **small to medium-sized libraries** that need a clear and efficient way to manage books, members, and loans.
+# Setup environment
+cp .env.example .env && php artisan key:generate
 
----
+# Migrate and Seed
+php artisan migrate --seed
 
-## What Makes BiblioSmart Different
-This project goes beyond basic CRUD operations by introducing:
-
-- **Smart availability tracking**  
-  Book availability updates automatically based on active loans.
-
-- **Complete borrowing history**  
-  Full traceability of who borrowed what and when.
-
-- **Role-based access control**  
-  Different permissions for administrators and librarians.
-
-- **Clean backend architecture**  
-  Built using Laravel best practices (MVC, migrations, seeders).
-
-- **Scalable foundation**  
-  Designed to easily support future features like reservations, fines, and analytics.
+# Build and Run
+npm run build && php artisan serve
+```
 
 ---
 
-## Core Features
-- Book management (add, edit, delete, search)
-- Member management
-- Borrow & return system
-- Loan duration and return validation
-- Active & historical loan tracking
-- Authentication and authorization
+## ✨ Key Features
+
+- **Intuitive Member Dashboard:** Manage loans, reservations, and profile effortlessly.
+- **Powerful Admin Panel:** Complete control over inventory, users, branches, and penalties.
+- **Real-time Availability:** Smart tracking of physical book copies across branches.
+- **Automated Penalties:** Integrated fine calculation system for late returns.
+- **Public Catalogue:** SEO-friendly book search and detailed views.
 
 ---
 
-## Tech Stack
-| Layer        | Technology |
-|--------------|------------|
-| Backend      | Laravel |
-| Language     | PHP 8.1+ |
-| Database     | MySQL / PostgreSQL |
-| Frontend    | Blade + CSS |
-| Auth         | Laravel Authentication |
-| Tooling      | Git, GitHub |
+## 📖 Detailed Documentation
+
+| Guide | Description |
+|---|---|
+| 🏁 **[Getting Started](docs/getting-started.md)** | Prerequisites, Installation, and Setup steps. |
+| ✨ **[Features](docs/features.md)** | Deep dive into Member and Admin capabilities. |
+| 🏗️ **[Architecture](docs/architecture.md)** | Technical stack, project structure, and patterns. |
+| 🗄️ **[Database](docs/database.md)** | Schema details, relationships, and custom views. |
+| 🤝 **[Contributing](docs/contributing.md)** | Guidelines for development and PRs. |
 
 ---
 
-## Project Structure
-```text
-app/
- ├── Http/Controllers
- ├── Models
-resources/
- ├── views
-routes/
- ├── web.php
-database/
- ├── migrations
- ├── seeders
+## 🛠️ Tech Stack
+
+- **Framework:** [Laravel 12](https://laravel.com)
+- **Frontend:** [Blade](https://laravel.com/docs/blade), [Tailwind CSS](https://tailwindcss.com), [Vite](https://vitejs.dev)
+- **Database:** MySQL / PostgreSQL / SQLite
+- **Authentication:** [Laravel Breeze](https://laravel.com/docs/starter-kits#laravel-breeze)
+- **Testing:** [Pest PHP](https://pestphp.com)
 
 ---
 
-## License
+## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is open-sourced under the [MIT license](LICENSE).
+
+---
+
+<p align="center">
+  Built with ❤️ by the soulaymane01
+</p>
