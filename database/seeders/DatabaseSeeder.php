@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             CatalogSeeder::class,
             ExemplaireSeeder::class,
             ActivitySeeder::class,
+            AdminSeeder::class,
         ]);
     }
 }
